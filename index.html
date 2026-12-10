@@ -189,7 +189,7 @@
       padding: 20px;
       font-family: 'Fredoka', sans-serif;
       font-size: clamp(1.6rem, 3.5vw, 2.4rem);
-      scroll-margin-top: 72px;
+      scroll-margin-top: 68px;
     }
 
     .cuentos-section {
@@ -297,7 +297,7 @@
     .lectura-section {
       padding: 56px 24px;
       background: var(--bg-crema);
-      scroll-margin-top: 72px;
+      scroll-margin-top: 68px;
     }
 
     .lectura-header-bar {
@@ -403,88 +403,12 @@
       font-size: 0.85rem;
     }
 
-    /* ACERCA DEL PROYECTO */
-    .acerca-section {
-      background: var(--salmon);
-      padding: 52px 24px;
-      scroll-margin-top: 72px;
-    }
-
-    .acerca-grid {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 36px;
-      align-items: start;
-    }
-
-    .highlight-menta {
-      display: inline-block;
-      background: var(--menta);
-      padding: 4px 10px;
-      font-family: 'Fredoka', sans-serif;
-      font-size: clamp(1.5rem, 3vw, 2.2rem);
-      margin-bottom: 20px;
-    }
-
-    .acerca-texto p {
-      margin-bottom: 18px;
-      font-size: 1.05rem;
-      line-height: 1.75;
-    }
-
-    .firma {
-      font-weight: 700;
-      text-decoration: underline;
-      margin-top: 12px;
-    }
-
-    .cafe-box {
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .cafe-box .logo-img {
-      width: 130px;
-      height: 130px;
-      background: var(--bg-crema);
-    }
-
-    .cafe-tag {
-      background: var(--menta);
-      padding: 3px 8px;
-      font-size: 0.95rem;
-      font-weight: 500;
-      display: inline-block;
-      margin-bottom: 4px;
-    }
-
-    .qr-placeholder {
-      width: 150px;
-      height: 150px;
-      background: #fff;
-      border: 2px solid var(--borde);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-      padding: 8px;
-      text-align: center;
-    }
-
-    .qr-placeholder img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
     /* ESCRITORES */
     .escritores-section {
       padding: 56px 24px;
       text-align: center;
-      scroll-margin-top: 72px;
+      background: var(--bg-crema);
+      scroll-margin-top: 68px;
     }
 
     .escritores-sub {
@@ -546,6 +470,82 @@
     .btn-contactar:hover {
       background: var(--carbon);
       color: var(--bg-crema);
+    }
+
+    /* ACERCA DEL PROYECTO */
+    .acerca-section {
+      background: var(--salmon);
+      padding: 52px 24px;
+      scroll-margin-top: 68px;
+    }
+
+    .acerca-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .highlight-menta {
+      display: inline-block;
+      background: var(--menta);
+      padding: 4px 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      margin-bottom: 20px;
+    }
+
+    .acerca-texto p {
+      margin-bottom: 18px;
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+
+    .firma {
+      font-weight: 700;
+      text-decoration: underline;
+      margin-top: 12px;
+    }
+
+    .cafe-box {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cafe-box .logo-img {
+      width: 130px;
+      height: 130px;
+      background: var(--bg-crema);
+    }
+
+    .cafe-tag {
+      background: var(--menta);
+      padding: 3px 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .qr-box {
+      width: 156px;
+      height: 156px;
+      background: #fff;
+      border: 2px solid var(--borde);
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
     /* FOOTER */
@@ -617,11 +617,12 @@
             </svg>
           </button>
         </form>
-        <a class="ig-link" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+        <a class="ig-link" href="https://www.instagram.com/gatosalmoncc/" target="_blank" rel="noopener" aria-label="Instagram de Gato Salmón Creative Corner">IG</a>
       </div>
     </nav>
   </div>
 
+  <!-- 1. CUENTOS (TOP 3) -->
   <div class="banner-oscuro" id="cuentos">¿Qué quieres leer hoy?</div>
 
   <section class="cuentos-section">
@@ -632,7 +633,6 @@
         permiten acercarnos a los rezagos de décadas de conflicto en Colombia.
       </p>
 
-      <!-- Reservado para los 3 mejores cuentos -->
       <div class="cards-grid" id="grid-cuentos"></div>
 
       <div class="btn-center-wrap">
@@ -641,7 +641,7 @@
     </div>
   </section>
 
-  <!-- SECCIÓN ÚLTIMA PUBLICACIÓN / LECTOR -->
+  <!-- 2. ÚLTIMA PUBLICACIÓN / LECTOR -->
   <section class="lectura-section" id="lectura">
     <div class="container">
       <div class="lectura-header-bar">
@@ -668,7 +668,19 @@
     </div>
   </section>
 
-  <!-- ACERCA DEL PROYECTO -->
+  <!-- 3. ESCRITORES -->
+  <section class="escritores-section" id="escritores">
+    <div class="container">
+      <h2 class="highlight-menta">Escritores</h2>
+      <p class="escritores-sub">
+        Conoce a quienes dan vida a las historias que habitan este rincón literario.
+      </p>
+
+      <div class="escritores-grid" id="grid-escritores"></div>
+    </div>
+  </section>
+
+  <!-- 4. ACERCA DEL PROYECTO -->
   <section class="acerca-section" id="acerca">
     <div class="container acerca-grid">
       <div class="acerca-texto">
@@ -690,22 +702,10 @@
           <span class="cafe-tag">nos tomamos un café.</span><br />
           <span class="cafe-tag">Invítanos uno por Nequi:</span>
         </div>
-        <div class="qr-placeholder">
-          <img src="img/qr-nequi.png" alt="QR Nequi" onerror="this.replaceWith('Sube aquí tu imagen img/qr-nequi.png')" />
+        <div class="qr-box">
+          <img src="img/qr-nequi.png" alt="Código QR Nequi para invitar un café" />
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ESCRITORES -->
-  <section class="escritores-section" id="escritores">
-    <div class="container">
-      <h2 class="highlight-menta">Escritores</h2>
-      <p class="escritores-sub">
-        Conoce a quienes dan vida a las historias que habitan este rincón literario.
-      </p>
-
-      <div class="escritores-grid" id="grid-escritores"></div>
     </div>
   </section>
 
@@ -716,7 +716,6 @@
 
   <script src="cuentos.js"></script>
   <script>
-    // Lista de escritores: deja "contacto" vacío ("") si el escritor prefiere no poner enlace
     const ESCRITORES = [
       {
         nombre: "Daniel Torres",
@@ -865,7 +864,6 @@
       });
     }
 
-    // Resaltar pestaña activa al hacer scroll
     const seccionesNav = ["inicio", "cuentos", "lectura", "escritores", "acerca"];
     window.addEventListener("scroll", () => {
       const posicion = window.scrollY + 140;
