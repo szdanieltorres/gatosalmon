@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gato Salmón Creative Corner — Editorial independiente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-crema: #faf5eb;
+      --salmon: #f8b9a0;
+      --salmon-oscuro: #e89c7e;
+      --menta: #9ac2b0;
+      --amarillo-suave: #ececa9;
+      --carbon: #1d2120;
+      --gris-footer: #c6cac8;
+      --borde: #222524;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-crema);
+      color: var(--carbon);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+    }
+
+    /* ENCABEZADO */
+    header {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px 24px 28px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo-img {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--menta);
+      border: 2px solid var(--borde);
+      flex-shrink: 0;
+    }
+
+    .brand-titles {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .site-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 600;
+      line-height: 1.1;
+      border-bottom: 1.5px solid var(--borde);
+      padding-bottom: 6px;
+    }
+
+    .site-subtitle {
+      text-align: right;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      background: #efe9dc;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .nav-pills a {
+      text-decoration: none;
+      color: var(--carbon);
+      padding: 10px 20px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: background 0.2s ease;
+    }
+
+    .nav-pills a.active,
+    .nav-pills a:hover {
+      background: var(--menta);
+      font-weight: 600;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: #efe9dc;
+      border-radius: 999px;
+      overflow: hidden;
+      padding-left: 16px;
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      color: var(--carbon);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      width: 170px;
+    }
+
+    .search-box button {
+      border: none;
+      background: var(--salmon);
+      color: var(--carbon);
+      padding: 9px 14px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .ig-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border: 2px solid var(--carbon);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--carbon);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    /* SECCIÓN CUENTOS */
+    .banner-oscuro {
+      background: var(--carbon);
+      color: var(--bg-crema);
+      text-align: center;
+      padding: 20px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    }
+
+    .cuentos-section {
+      background: var(--salmon);
+      padding: 40px 24px 52px;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .cuentos-intro {
+      max-width: 780px;
+      margin: 0 auto 36px;
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 500;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .cuento-card {
+      border: 1.5px solid var(--borde);
+      background: var(--amarillo-suave);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+
+    .cuento-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .card-cover {
+      position: relative;
+      background: #ece7dc;
+      aspect-ratio: 4 / 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1.5px solid var(--borde);
+    }
+
+    .card-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .badge-pronto {
+      position: absolute;
+      bottom: 24%;
+      background: var(--menta);
+      color: var(--carbon);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 4px 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .card-body {
+      padding: 22px 16px;
+      text-align: center;
+    }
+
+    .card-title {
+      font-family: 'Lora', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card-author {
+      font-size: 0.92rem;
+      color: #333;
+    }
+
+    .btn-center-wrap {
+      text-align: center;
+      margin-top: 34px;
+    }
+
+    .btn-pill-dark {
+      display: inline-block;
+      background: var(--carbon);
+      color: var(--bg-crema);
+      text-decoration: none;
+      padding: 14px 48px;
+      border-radius: 999px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      font-size: 0.9rem;
+    }
+
+    /* SECCIÓN ÚLTIMA PUBLICACIÓN / LECTOR */
+    .lectura-section {
+      padding: 56px 24px;
+      background: var(--bg-crema);
+    }
+
+    .lectura-header-bar {
+      background: var(--salmon);
+      padding: 14px 24px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+      margin-bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cuento-selector {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cuento-selector button {
+      border: 1.5px solid var(--borde);
+      background: var(--bg-crema);
+      color: var(--carbon);
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .cuento-selector button.activo {
+      background: var(--menta);
+    }
+
+    .lectura-marco {
+      border: 1.5px solid #4a4e4c;
+      padding: 36px clamp(20px, 5vw, 64px);
+      background: #fcf8f0;
+    }
+
+    .meta-autor {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #444;
+      margin-bottom: 24px;
+    }
+
+    .meta-autor img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .cuento-titulo-lectura {
+      font-family: 'Lora', serif;
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .cuento-fecha-act {
+      font-size: 0.85rem;
+      color: #555;
+      margin-bottom: 28px;
+    }
+
+    .cuento-cuerpo {
+      font-family: 'Lora', serif;
+      font-size: 1.12rem;
+      line-height: 1.85;
+      max-width: 68ch;
+      margin: 0 auto;
+    }
+
+    .cuento-cuerpo p {
+      margin-bottom: 18px;
+      text-indent: 1.5em;
+    }
+
+    .cuento-fin {
+      text-align: center;
+      margin-top: 28px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .lectura-footer {
+      border-top: 1px solid #d5d0c5;
+      margin-top: 36px;
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+
+    .share-btns button {
+      background: transparent;
+      border: 1px solid #aaa;
+      border-radius: 6px;
+      padding: 6px 10px;
+      cursor: pointer;
+      margin-right: 6px;
+      font-size: 0.85rem;
+    }
+
+    /* ACERCA DEL PROYECTO */
+    .acerca-section {
+      background: var(--salmon);
+      padding: 52px 24px;
+    }
+
+    .acerca-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .highlight-menta {
+      display: inline-block;
+      background: var(--menta);
+      padding: 4px 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      margin-bottom: 20px;
+    }
+
+    .acerca-texto p {
+      margin-bottom: 18px;
+      font-size: 1.02rem;
+    }
+
+    .firma {
+      font-weight: 700;
+      text-decoration: underline;
+      margin-top: 12px;
+    }
+
+    .cafe-box {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cafe-box .logo-img {
+      width: 130px;
+      height: 130px;
+      background: var(--bg-crema);
+    }
+
+    .cafe-tag {
+      background: var(--menta);
+      padding: 3px 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .qr-placeholder {
+      width: 150px;
+      height: 150px;
+      background: #fff;
+      border: 2px solid var(--borde);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .qr-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* EQUIPO EDITORIAL */
+    .equipo-section {
+      padding: 56px 24px;
+      text-align: center;
+    }
+
+    .equipo-sub {
+      max-width: 520px;
+      margin: 12px auto 32px;
+      color: #333;
+    }
+
+    .perfil-card {
+      max-width: 420px;
+      margin: 0 auto;
+      background: var(--salmon);
+      text-align: left;
+    }
+
+    .perfil-foto {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .perfil-info {
+      padding: 24px;
+    }
+
+    .perfil-info h3 {
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+    }
+
+    .perfil-rol {
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+      color: #262626;
+    }
+
+    .perfil-bio {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--gris-footer);
+      text-align: center;
+      padding: 24px 16px;
+      font-size: 0.92rem;
+    }
+
+    footer a {
+      color: var(--carbon);
+      font-weight: 600;
+    }
+
+    .copyright {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: #333;
+    }
+
+    @media (max-width: 768px) {
+      .acerca-grid {
+        grid-template-columns: 1fr;
+      }
+      .site-subtitle {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="inicio">
+    <div class="brand-row">
+      <!-- Reemplaza src con la ruta de tu logo en GitHub, por ejemplo: img/logo-gato.png -->
+      <img class="logo-img" src="img/logo-gato.png" alt="Logo Gato Salmón Creative Corner" onerror="this.style.opacity='0.35'" />
+      <div class="brand-titles">
+        <h1 class="site-title">Gato Salmón Creative Corner</h1>
+        <p class="site-subtitle">Editorial independiente.</p>
+      </div>
+    </div>
+
+    <nav class="nav-bar" aria-label="Navegación principal">
+      <div class="nav-pills">
+        <a href="#inicio" class="active">Inicio</a>
+        <a href="#cuentos">Cuentos</a>
+        <a href="#lectura">Última publicación</a>
+        <a href="#equipo">Editorial</a>
+        <a href="#acerca">Acerca del proyecto</a>
+      </div>
+
+      <div class="nav-actions">
+        <form class="search-box" id="form-buscar">
+          <input type="search" id="input-buscar" placeholder="Buscar" aria-label="Buscar cuentos" />
+          <button type="submit" aria-label="Buscar">&#128269;</button>
+        </form>
+        <a class="ig-link" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="banner-oscuro">¿Qué quieres leer hoy?</div>
+
+  <section class="cuentos-section" id="cuentos">
+    <div class="container">
+      <p class="cuentos-intro">
+        Encuentra en este rincón virtual de literatura una selección de nuestros mejores cuentos cortos,
+        que exploran la condición humana desde la introspección de sus protagonistas, a la vez que nos
+        permiten acercarnos a los rezagos de décadas de conflicto en Colombia.
+      </p>
+
+      <div class="cards-grid" id="grid-cuentos">
+        <article class="cuento-card" onclick="seleccionarCuento('annie')">
+          <div class="card-cover">
+            <img src="img/portada-gato.png" alt="Portada Annie y el fantasma del estudio" onerror="this.style.display='none'" />
+            <span class="badge-pronto">¡MUY PRONTO!</span>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Annie y el fantasma del estudio.</h2>
+            <p class="card-author">Por: Daniel Torres.</p>
+          </div>
+        </article>
+
+        <article class="cuento-card" onclick="seleccionarCuento('asocial')">
+          <div class="card-cover">
+            <img src="img/portada-gato.png" alt="Portada Asocial" onerror="this.style.display='none'" />
+            <span class="badge-pronto">¡MUY PRONTO!</span>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Asocial.</h2>
+            <p class="card-author">Por: Daniel Torres.</p>
+          </div>
+        </article>
+
+        <article class="cuento-card" onclick="seleccionarCuento('sol')">
+          <div class="card-cover">
+            <img src="img/portada-gato.png" alt="Portada Sol de enero" onerror="this.style.display='none'" />
+            <span class="badge-pronto">¡MUY PRONTO!</span>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Sol de enero.</h2>
+            <p class="card-author">Por: Daniel Torres.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="btn-center-wrap">
+        <a href="#lectura" class="btn-pill-dark" onclick="seleccionarCuento('gatos')">OTROS CUENTOS &gt;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN ÚLTIMA PUBLICACIÓN / LECTOR -->
+  <section class="lectura-section" id="lectura">
+    <div class="container">
+      <div class="lectura-header-bar">
+        <span>Última publicación / Todos los cuentos</span>
+        <div class="cuento-selector">
+          <button type="button" class="activo" data-cuento="gatos" onclick="seleccionarCuento('gatos')">Los gatos y el salmón.</button>
+          <button type="button" data-cuento="annie" onclick="seleccionarCuento('annie')">Annie y el fantasma...</button>
+          <button type="button" data-cuento="asocial" onclick="seleccionarCuento('asocial')">Asocial.</button>
+          <button type="button" data-cuento="sol" onclick="seleccionarCuento('sol')">Sol de enero.</button>
+        </div>
+      </div>
+
+      <article class="lectura-marco">
+        <div class="meta-autor">
+          <img src="img/daniel-torres.jpg" alt="Daniel Torres" onerror="this.style.display='none'" />
+          <span id="lector-meta">Daniel Torres · 25 dic 2023 · 1 min de lectura</span>
+        </div>
+
+        <h2 class="cuento-titulo-lectura" id="lector-titulo">Los gatos y el salmón.</h2>
+        <p class="cuento-fecha-act" id="lector-actualizado">Actualizado: 26 dic 2023</p>
+
+        <div class="cuento-cuerpo" id="lector-cuerpo">
+          <p>
+            Si ese color medio anaranjadito, medio rosa claro, reflejo cálido de atardeceres bogotanos
+            ¡color salmón!, pudiese ser un animal, de seguro sería un gato. Si los gatos, perfectamente
+            diseñados para verse imponentes y a la vez tiernos, mamíferos contradictorios: biGotudos
+            Glotones amantes de dormir, pero áGiles fieras de aGudos reflejos, decidieran pintarse los
+            pelos de algún color, sin duda que sería de color salmón. El problema es que el primero no
+            puede (está comprometido con un pez) y los segundos, por ahora no quieren; pero ambos
+            reconocen en el otro una belleza sin igual.
+          </p>
+          <p class="cuento-fin">-FIN-.</p>
+        </div>
+
+        <div class="lectura-footer">
+          <div class="share-btns">
+            <button type="button" onclick="copiarEnlace()">Copiar enlace</button>
+            <span id="copiado-msg" style="color:#2d6a4f; font-weight:600;"></span>
+          </div>
+          <div id="lector-estado">Publicado · Gato Salmón Creative Corner</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ACERCA DEL PROYECTO -->
+  <section class="acerca-section" id="acerca">
+    <div class="container acerca-grid">
+      <div class="acerca-texto">
+        <h2 class="highlight-menta">¿Qué es Gato Salmón Creative Corner?</h2>
+        <p>
+          Este es un proyecto que nació con mucho cariño en 2022. En un principio, estaba pensado para
+          ser un espacio virtual donde pudiese compartir creaciones artísticas de todo tipo. Con el
+          tiempo me fui apasionando por la literatura y este rinconcito virtual se convirtió en el lugar
+          donde habitan todos aquellos cuentos que en mis ratos libres escribo y que espero te gusten.
+        </p>
+        <p>
+          En la actualidad, el propósito es que Gato Salmón CC se convierta en una Editorial
+          Independiente donde escritores de todas las edades puedan compartir aquellas historias que
+          tienen por contar sobre como es habitar nuestro país. Por ello, si te interesa sumarte a este
+          proyecto literario, no dudes en escribirme. ¡Un abrazo!
+        </p>
+        <p class="firma">Daniel Torres.</p>
+      </div>
+
+      <div class="cafe-box">
+        <img class="logo-img" src="img/logo-gato.png" alt="Logo Gato Salmón" onerror="this.style.opacity='0.35'" />
+        <div>
+          <span class="cafe-tag">Somos más creativos cuando</span><br />
+          <span class="cafe-tag">nos tomamos un café.</span><br />
+          <span class="cafe-tag">Invítanos uno por Nequi:</span>
+        </div>
+        <div class="qr-placeholder">
+          <!-- Reemplaza con tu imagen del QR de Nequi, ej: img/qr-nequi.png -->
+          <img src="img/qr-nequi.png" alt="QR Nequi" onerror="this.replaceWith('Sube aquí tu imagen img/qr-nequi.png')" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPO EDITORIAL -->
+  <section class="equipo-section" id="equipo">
+    <div class="container">
+      <h2 class="highlight-menta">Equipo Editorial</h2>
+      <p class="equipo-sub">
+        Descubre un poco más sobre aquellos que han contribuido a enriquecer este pequeño rincón
+        literario con sus historias.
+      </p>
+
+      <article class="perfil-card">
+        <img class="perfil-foto" src="img/daniel-torres.jpg" alt="Daniel Torres" onerror="this.style.background='#ddd'" />
+        <div class="perfil-info">
+          <h3>Daniel Torres</h3>
+          <p class="perfil-rol">Docente y escritor independiente.</p>
+          <p class="perfil-bio">
+            Hola, soy de Bogotá, estudié en un colegio público al sur de la ciudad. Me formé en la
+            Universidad Pedagógica Nacional, allí conocí los libros álbum y me enamoré de los efectos y
+            afectos que produce la literatura en las personas. Encontré un gran gusto por contar historias
+            y escribo cada vez que puedo, pues la mayor parte de mi tiempo la ocupo enseñando a leer y
+            escribir a niñas y niños de primaria de un colegio público al sur de la ciudad.
+          </p>
+          <div style="display:flex; gap:10px;">
+            <a class="ig-link" href="https://instagram.com" target="_blank" rel="noopener">IG</a>
+            <a class="ig-link" href="mailto:daniestto@gmail.com" aria-label="Correo">&#9993;</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>¿Quieres publicar aquí tu cuento?</strong> escríbenos a: <a href="mailto:daniestto@gmail.com">daniestto@gmail.com</a></p>
+    <p class="copyright">&copy; 2023–2026 Gato Salmón Creative Corner.</p>
+  </footer>
+
+  <script>
+    const cuentos = {
+      gatos: {
+        meta: "Daniel Torres · 25 dic 2023 · 1 min de lectura",
+        titulo: "Los gatos y el salmón.",
+        actualizado: "Actualizado: 26 dic 2023",
+        parrafos: [
+          "Si ese color medio anaranjadito, medio rosa claro, reflejo cálido de atardeceres bogotanos ¡color salmón!, pudiese ser un animal, de seguro sería un gato. Si los gatos, perfectamente diseñados para verse imponentes y a la vez tiernos, mamíferos contradictorios: biGotudos Glotones amantes de dormir, pero áGiles fieras de aGudos reflejos, decidieran pintarse los pelos de algún color, sin duda que sería de color salmón. El problema es que el primero no puede (está comprometido con un pez) y los segundos, por ahora no quieren; pero ambos reconocen en el otro una belleza sin igual."
+        ],
+        fin: "-FIN-."
+      },
+      annie: {
+        meta: "Daniel Torres · Próximamente",
+        titulo: "Annie y el fantasma del estudio.",
+        actualizado: "Estado: ¡Muy pronto!",
+        parrafos: [
+          "Este cuento estará disponible muy pronto en Gato Salmón Creative Corner."
+        ],
+        fin: ""
+      },
+      asocial: {
+        meta: "Daniel Torres · Próximamente",
+        titulo: "Asocial.",
+        actualizado: "Estado: ¡Muy pronto!",
+        parrafos: [
+          "Este cuento estará disponible muy pronto en Gato Salmón Creative Corner."
+        ],
+        fin: ""
+      },
+      sol: {
+        meta: "Daniel Torres · Próximamente",
+        titulo: "Sol de enero.",
+        actualizado: "Estado: ¡Muy pronto!",
+        parrafos: [
+          "Este cuento estará disponible muy pronto en Gato Salmón Creative Corner."
+        ],
+        fin: ""
+      }
+    };
+
+    function seleccionarCuento(clave) {
+      const data = cuentos[clave];
+      if (!data) return;
+
+      document.getElementById("lector-meta").textContent = data.meta;
+      document.getElementById("lector-titulo").textContent = data.titulo;
+      document.getElementById("lector-actualizado").textContent = data.actualizado;
+
+      const cuerpoEl = document.getElementById("lector-cuerpo");
+      cuerpoEl.innerHTML = "";
+      data.parrafos.forEach(texto => {
+        const p = document.createElement("p");
+        p.textContent = texto;
+        cuerpoEl.appendChild(p);
+      });
+      if (data.fin) {
+        const finP = document.createElement("p");
+        finP.className = "cuento-fin";
+        finP.textContent = data.fin;
+        cuerpoEl.appendChild(finP);
+      }
+
+      document.querySelectorAll(".cuento-selector button").forEach(btn => {
+        btn.classList.toggle("activo", btn.dataset.cuento === clave);
+      });
+    }
+
+    document.getElementById("form-buscar").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const q = document.getElementById("input-buscar").value.trim().toLowerCase();
+      if (!q) return;
+
+      const encontrada = Object.entries(cuentos).find(([_, c]) =>
+        c.titulo.toLowerCase().includes(q) || c.parrafos.some(p => p.toLowerCase().includes(q))
+      );
+
+      if (encontrada) {
+        seleccionarCuento(encontrada[0]);
+        document.getElementById("lectura").scrollIntoView({ behavior: "smooth" });
+      } else {
+        alert("No se encontró ningún cuento con ese término aún.");
+      }
+    });
+
+    function copiarEnlace() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        const msg = document.getElementById("copiado-msg");
+        msg.textContent = "¡Enlace copiado!";
+        setTimeout(() => (msg.textContent = ""), 2500);
+      });
+    }
+  </script>
+</body>
+</html>
