@@ -393,6 +393,22 @@
       font-weight: 500;
     }
 
+    .autor-link {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      font-weight: 700;
+      color: var(--carbon);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .autor-link:hover {
+      opacity: 0.72;
+    }
+
     .cuento-titulo-lectura {
       font-family: 'Lora', serif;
       font-size: clamp(1.8rem, 4vw, 2.7rem);
@@ -480,6 +496,12 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 20px;
+    }
+
+    .perfil-card.destacado-autor {
+      outline: 2.5px solid var(--carbon);
+      box-shadow: 0 0 0 4px var(--menta);
+      transition: box-shadow 0.25s ease, outline-color 0.25s ease;
     }
 
     .perfil-info h3 {
@@ -647,8 +669,8 @@
     <nav class="nav-bar" aria-label="Navegación principal">
       <div class="nav-pills" id="nav-pills">
         <a href="#inicio" data-target="inicio" class="active">Inicio</a>
-        <a href="#cuentos" data-target="cuentos">Destacado</a>
-        <a href="#lectura" data-target="lectura">Biblioteca</a>
+        <a href="#destacado" data-target="destacado">Destacado</a>
+        <a href="#cuentos" data-target="cuentos">Biblioteca</a>
         <a href="#escritores" data-target="escritores">Escritores</a>
         <a href="#acerca" data-target="acerca">Acerca del proyecto</a>
       </div>
@@ -669,7 +691,7 @@
   </div>
 
   <!-- 1. DESTACADO -->
-  <div class="banner-oscuro" id="cuentos">¿Qué quieres leer hoy?</div>
+  <div class="banner-oscuro" id="destacado">¿Qué quieres leer hoy?</div>
 
   <section class="cuentos-section">
     <div class="container">
@@ -682,16 +704,16 @@
       <div class="cards-grid" id="grid-cuentos"></div>
 
       <div class="btn-center-wrap">
-        <a href="#lectura" class="btn-pill-dark">IR A LA BIBLIOTECA &gt;</a>
+        <a href="#cuentos" class="btn-pill-dark">IR A LA BIBLIOTECA &gt;</a>
       </div>
     </div>
   </section>
 
-  <!-- 2. BIBLIOTECA / LECTOR -->
-  <section class="lectura-section" id="lectura">
+  <!-- 2. BIBLIOTECA: TODOS LOS CUENTOS -->
+  <section class="lectura-section" id="cuentos">
     <div class="container">
       <div class="lectura-header-bar">
-        <span>Biblioteca~Todos los cuentos</span>
+        <span>Biblioteca: todos los cuentos</span>
         <div class="biblioteca-nav">
           <div class="cuento-selector" id="selector-cuentos"></div>
           <div class="correr-controles" id="correr-controles" aria-label="Desplazar títulos de cuentos">
@@ -782,6 +804,15 @@
     let offsetTitulos = 0;
     let cuentoActivoId = null;
 
+    function slugifyNombre(texto) {
+      return (texto || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+    }
+
     function obtenerCuentosOrdenados() {
       return [...CUENTOS].sort((a, b) => {
         if (a.fechaISO && b.fechaISO) {
@@ -809,7 +840,7 @@
         card.className = "cuento-card";
         card.onclick = () => {
           seleccionarCuento(cuento.id);
-          document.getElementById("lectura").scrollIntoView({ behavior: "smooth" });
+          document.getElementById("cuentos").scrollIntoView({ behavior: "smooth" });
         };
 
         card.innerHTML = `
@@ -883,6 +914,23 @@
       renderizarSelector();
     }
 
+    function irAEscritor(nombreAutor) {
+      const seccion = document.getElementById("escritores");
+      if (!seccion) return;
+
+      seccion.scrollIntoView({ behavior: "smooth" });
+
+      document.querySelectorAll(".perfil-card.destacado-autor").forEach(el => {
+        el.classList.remove("destacado-autor");
+      });
+
+      const tarjeta = document.getElementById(`escritor-${slugifyNombre(nombreAutor)}`);
+      if (tarjeta) {
+        tarjeta.classList.add("destacado-autor");
+        setTimeout(() => tarjeta.classList.remove("destacado-autor"), 1800);
+      }
+    }
+
     function seleccionarCuento(id) {
       const ordenados = obtenerCuentosOrdenados();
       const data = ordenados.find(c => c.id === id) || ordenados[0];
@@ -891,7 +939,19 @@
       cuentoActivoId = data.id;
       asegurarCuentoVisibleEnBarra(data.id);
 
-      document.getElementById("lector-meta").textContent = `${data.autor} · ${data.fecha} · ${data.lectura}`;
+      const metaEl = document.getElementById("lector-meta");
+      metaEl.innerHTML = "";
+
+      const btnAutor = document.createElement("button");
+      btnAutor.type = "button";
+      btnAutor.className = "autor-link";
+      btnAutor.textContent = data.autor;
+      btnAutor.title = `Ver perfil de ${data.autor}`;
+      btnAutor.onclick = () => irAEscritor(data.autor);
+
+      metaEl.appendChild(btnAutor);
+      metaEl.appendChild(document.createTextNode(` · ${data.fecha} · ${data.lectura}`));
+
       document.getElementById("lector-titulo").textContent = data.titulo;
       document.getElementById("lector-actualizado").textContent = data.actualizado || "";
 
@@ -934,6 +994,7 @@
       ESCRITORES.forEach(escritor => {
         const card = document.createElement("article");
         card.className = "perfil-card";
+        card.id = `escritor-${slugifyNombre(escritor.nombre)}`;
 
         const tieneContacto = Boolean(escritor.contacto && escritor.contacto.trim() !== "");
         const esEnlaceWeb = tieneContacto && (escritor.contacto.startsWith("http://") || escritor.contacto.startsWith("https://"));
@@ -965,7 +1026,7 @@
 
       if (encontrado) {
         seleccionarCuento(encontrado.id);
-        document.getElementById("lectura").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("cuentos").scrollIntoView({ behavior: "smooth" });
       } else {
         alert("No se encontró ningún cuento con ese término aún.");
       }
@@ -979,7 +1040,7 @@
       });
     }
 
-    const seccionesNav = ["inicio", "cuentos", "lectura", "escritores", "acerca"];
+    const seccionesNav = ["inicio", "destacado", "cuentos", "escritores", "acerca"];
     window.addEventListener("scroll", () => {
       const posicion = window.scrollY + 140;
       let actual = "inicio";
