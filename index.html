@@ -39,7 +39,7 @@
     header {
       max-width: 1140px;
       margin: 0 auto;
-      padding: 20px 24px 28px;
+      padding: 20px 24px 12px;
     }
 
     .brand-row {
@@ -80,12 +80,24 @@
       margin-top: 6px;
     }
 
+    /* BARRA DE PESTAÑAS FIJA AL BAJAR */
+    .sticky-nav-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 245, 235, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(34, 37, 36, 0.14);
+      padding: 10px 24px;
+    }
+
     .nav-bar {
+      max-width: 1140px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      margin-top: 18px;
       flex-wrap: wrap;
     }
 
@@ -100,9 +112,9 @@
     .nav-pills a {
       text-decoration: none;
       color: var(--carbon);
-      padding: 10px 20px;
+      padding: 9px 18px;
       font-weight: 500;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       transition: background 0.2s ease;
     }
 
@@ -115,7 +127,7 @@
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -125,7 +137,8 @@
       background: #efe9dc;
       border-radius: 999px;
       overflow: hidden;
-      padding-left: 16px;
+      padding-left: 14px;
+      border: 1px solid rgba(29, 33, 32, 0.18);
     }
 
     .search-box input {
@@ -133,35 +146,42 @@
       background: transparent;
       color: var(--carbon);
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       outline: none;
-      width: 170px;
+      width: 155px;
     }
 
     .search-box button {
       border: none;
       background: var(--salmon);
       color: var(--carbon);
-      padding: 9px 14px;
+      padding: 8px 12px;
       cursor: pointer;
-      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.2s ease;
+    }
+
+    .search-box button:hover {
+      opacity: 0.85;
     }
 
     .ig-link {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 36px;
-      height: 36px;
-      border: 2px solid var(--carbon);
-      border-radius: 10px;
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid var(--carbon);
+      border-radius: 9px;
       text-decoration: none;
       color: var(--carbon);
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
     }
 
-    /* SECCIÓN CUENTOS */
+    /* SECCIÓN CUENTOS (TOP 3) */
     .banner-oscuro {
       background: var(--carbon);
       color: var(--bg-crema);
@@ -169,6 +189,7 @@
       padding: 20px;
       font-family: 'Fredoka', sans-serif;
       font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      scroll-margin-top: 72px;
     }
 
     .cuentos-section {
@@ -191,7 +212,7 @@
 
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(3, minmax(240px, 1fr));
       gap: 24px;
     }
 
@@ -210,8 +231,8 @@
 
     .card-cover {
       position: relative;
-      background: #ece7dc;
-      aspect-ratio: 4 / 5;
+      background: #faf5eb;
+      aspect-ratio: 1 / 1;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -227,23 +248,25 @@
 
     .badge-pronto {
       position: absolute;
-      bottom: 24%;
+      bottom: 12px;
       background: var(--menta);
       color: var(--carbon);
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.82rem;
       padding: 4px 12px;
-      letter-spacing: 0.5px;
+      border-radius: 999px;
+      border: 1px solid var(--borde);
+      letter-spacing: 0.4px;
     }
 
     .card-body {
-      padding: 22px 16px;
+      padding: 20px 16px;
       text-align: center;
     }
 
     .card-title {
       font-family: 'Lora', serif;
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 700;
       margin-bottom: 8px;
     }
@@ -263,17 +286,18 @@
       background: var(--carbon);
       color: var(--bg-crema);
       text-decoration: none;
-      padding: 14px 48px;
+      padding: 13px 42px;
       border-radius: 999px;
       font-weight: 600;
       letter-spacing: 0.08em;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     /* SECCIÓN ÚLTIMA PUBLICACIÓN / LECTOR */
     .lectura-section {
       padding: 56px 24px;
       background: var(--bg-crema);
+      scroll-margin-top: 72px;
     }
 
     .lectura-header-bar {
@@ -317,19 +341,10 @@
     }
 
     .meta-autor {
-      display: flex;
-      align-items: center;
-      gap: 10px;
       font-size: 0.88rem;
       color: #444;
-      margin-bottom: 24px;
-    }
-
-    .meta-autor img {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      object-fit: cover;
+      margin-bottom: 20px;
+      font-weight: 500;
     }
 
     .cuento-titulo-lectura {
@@ -392,6 +407,7 @@
     .acerca-section {
       background: var(--salmon);
       padding: 52px 24px;
+      scroll-margin-top: 72px;
     }
 
     .acerca-grid {
@@ -468,6 +484,7 @@
     .escritores-section {
       padding: 56px 24px;
       text-align: center;
+      scroll-margin-top: 72px;
     }
 
     .escritores-sub {
@@ -476,22 +493,23 @@
       color: #333;
     }
 
-    .perfil-card {
-      max-width: 420px;
+    .escritores-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+      max-width: 820px;
       margin: 0 auto;
+    }
+
+    .perfil-card {
       background: var(--salmon);
+      border: 1.5px solid var(--borde);
       text-align: left;
-    }
-
-    .perfil-foto {
-      width: 100%;
-      height: 360px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .perfil-info {
-      padding: 24px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
     }
 
     .perfil-info h3 {
@@ -500,15 +518,34 @@
     }
 
     .perfil-rol {
-      font-size: 0.95rem;
-      margin-bottom: 16px;
-      color: #262626;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+      color: #2b2b2b;
+      font-weight: 600;
     }
 
     .perfil-bio {
       font-size: 0.98rem;
-      line-height: 1.65;
-      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+
+    .btn-contactar {
+      align-self: flex-start;
+      display: inline-block;
+      text-decoration: none;
+      color: var(--carbon);
+      background: transparent;
+      border: 1.5px solid var(--carbon);
+      border-radius: 999px;
+      padding: 7px 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .btn-contactar:hover {
+      background: var(--carbon);
+      color: var(--bg-crema);
     }
 
     /* FOOTER */
@@ -528,6 +565,14 @@
       margin-top: 10px;
       font-size: 0.82rem;
       color: #333;
+    }
+
+    @media (max-width: 860px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+        max-width: 380px;
+        margin: 0 auto;
+      }
     }
 
     @media (max-width: 768px) {
@@ -550,29 +595,36 @@
         <p class="site-subtitle">Editorial independiente.</p>
       </div>
     </div>
+  </header>
 
+  <div class="sticky-nav-wrapper">
     <nav class="nav-bar" aria-label="Navegación principal">
-      <div class="nav-pills">
-        <a href="#inicio" class="active">Inicio</a>
-        <a href="#cuentos">Cuentos</a>
-        <a href="#lectura">Última publicación</a>
-        <a href="#escritores">Escritores</a>
-        <a href="#acerca">Acerca del proyecto</a>
+      <div class="nav-pills" id="nav-pills">
+        <a href="#inicio" data-target="inicio" class="active">Inicio</a>
+        <a href="#cuentos" data-target="cuentos">Cuentos</a>
+        <a href="#lectura" data-target="lectura">Última publicación</a>
+        <a href="#escritores" data-target="escritores">Escritores</a>
+        <a href="#acerca" data-target="acerca">Acerca del proyecto</a>
       </div>
 
       <div class="nav-actions">
         <form class="search-box" id="form-buscar">
           <input type="search" id="input-buscar" placeholder="Buscar" aria-label="Buscar cuentos" />
-          <button type="submit" aria-label="Buscar">&#128269;</button>
+          <button type="submit" aria-label="Buscar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
         </form>
         <a class="ig-link" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
       </div>
     </nav>
-  </header>
+  </div>
 
-  <div class="banner-oscuro">¿Qué quieres leer hoy?</div>
+  <div class="banner-oscuro" id="cuentos">¿Qué quieres leer hoy?</div>
 
-  <section class="cuentos-section" id="cuentos">
+  <section class="cuentos-section">
     <div class="container">
       <p class="cuentos-intro">
         Encuentra en este rincón virtual de literatura una selección de nuestros mejores cuentos cortos,
@@ -580,6 +632,7 @@
         permiten acercarnos a los rezagos de décadas de conflicto en Colombia.
       </p>
 
+      <!-- Reservado para los 3 mejores cuentos -->
       <div class="cards-grid" id="grid-cuentos"></div>
 
       <div class="btn-center-wrap">
@@ -597,10 +650,7 @@
       </div>
 
       <article class="lectura-marco">
-        <div class="meta-autor">
-          <img src="img/daniel-torres.jpg" alt="Autor" onerror="this.style.display='none'" />
-          <span id="lector-meta"></span>
-        </div>
+        <div class="meta-autor" id="lector-meta"></div>
 
         <h2 class="cuento-titulo-lectura" id="lector-titulo"></h2>
         <p class="cuento-fecha-act" id="lector-actualizado"></p>
@@ -655,24 +705,7 @@
         Conoce a quienes dan vida a las historias que habitan este rincón literario.
       </p>
 
-      <article class="perfil-card">
-        <img class="perfil-foto" src="img/daniel-torres.jpg" alt="Daniel Torres" onerror="this.style.background='#ddd'" />
-        <div class="perfil-info">
-          <h3>Daniel Torres</h3>
-          <p class="perfil-rol">Docente y escritor independiente.</p>
-          <p class="perfil-bio">
-            Hola, soy de Bogotá, estudié en un colegio público al sur de la ciudad. Me formé en la
-            Universidad Pedagógica Nacional, allí conocí los libros álbum y me enamoré de los efectos y
-            afectos que produce la literatura en las personas. Encontré un gran gusto por contar historias
-            y escribo cada vez que puedo, pues la mayor parte de mi tiempo la ocupo enseñando a leer y
-            escribir a niñas y niños de primaria de un colegio público al sur de la ciudad.
-          </p>
-          <div style="display:flex; gap:10px;">
-            <a class="ig-link" href="https://instagram.com" target="_blank" rel="noopener">IG</a>
-            <a class="ig-link" href="mailto:daniestto@gmail.com" aria-label="Correo">&#9993;</a>
-          </div>
-        </div>
-      </article>
+      <div class="escritores-grid" id="grid-escritores"></div>
     </div>
   </section>
 
@@ -683,14 +716,39 @@
 
   <script src="cuentos.js"></script>
   <script>
+    // Lista de escritores: deja "contacto" vacío ("") si el escritor prefiere no poner enlace
+    const ESCRITORES = [
+      {
+        nombre: "Daniel Torres",
+        rol: "Docente y escritor independiente.",
+        bio: "Hola, soy de Bogotá. Estudié en un colegio público al sur de la ciudad y me formé en la universidad pública. Allí conocí los libros álbum y me enamoré de los afectos que despierta la literatura en las personas. En mi labor como docente de primaria encuentro a diario historias que repercuten en mí. Escribir es una posibilidad de detenernos a contemplar aquello que nos afecta, evocar los recuerdos, permitir el olvido y abrir caminos a la memoria.",
+        contacto: "mailto:daniestto@gmail.com"
+      }
+    ];
+
+    function obtenerCuentosOrdenados() {
+      return [...CUENTOS].sort((a, b) => {
+        if (a.fechaISO && b.fechaISO) {
+          return b.fechaISO.localeCompare(a.fechaISO);
+        }
+        return 0;
+      });
+    }
+
     function renderizarTarjetas() {
       const grid = document.getElementById("grid-cuentos");
       grid.innerHTML = "";
 
-      const destacados = CUENTOS.filter(c => c.destacado);
-      const listaMostrar = destacados.length > 0 ? destacados : CUENTOS.slice(0, 3);
+      const ordenados = obtenerCuentosOrdenados();
+      const marcadosTop = ordenados.filter(c => c.topTres);
+      const topTres = (marcadosTop.length > 0 ? marcadosTop : ordenados).slice(0, 3);
 
-      listaMostrar.forEach(cuento => {
+      topTres.forEach(cuento => {
+        const esPronto = cuento.estado === "pronto";
+        const imagenSrc = esPronto
+          ? (cuento.portada || "img/logo-gato-pronto.png")
+          : (cuento.portada || "img/logo-gato.png");
+
         const card = document.createElement("article");
         card.className = "cuento-card";
         card.onclick = () => {
@@ -700,8 +758,8 @@
 
         card.innerHTML = `
           <div class="card-cover">
-            <img src="${cuento.portada}" alt="Portada ${cuento.titulo}" onerror="this.style.display='none'" />
-            ${cuento.estado === "pronto" ? '<span class="badge-pronto">¡MUY PRONTO!</span>' : ""}
+            <img src="${imagenSrc}" alt="Portada ${cuento.titulo}" onerror="this.style.display='none'" />
+            ${esPronto ? '<span class="badge-pronto">MUY PRONTO</span>' : ""}
           </div>
           <div class="card-body">
             <h2 class="card-title">${cuento.titulo}</h2>
@@ -716,7 +774,7 @@
       const selector = document.getElementById("selector-cuentos");
       selector.innerHTML = "";
 
-      CUENTOS.forEach(cuento => {
+      obtenerCuentosOrdenados().forEach(cuento => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.dataset.cuento = cuento.id;
@@ -727,7 +785,8 @@
     }
 
     function seleccionarCuento(id) {
-      const data = CUENTOS.find(c => c.id === id) || CUENTOS[0];
+      const ordenados = obtenerCuentosOrdenados();
+      const data = ordenados.find(c => c.id === id) || ordenados[0];
       if (!data) return;
 
       document.getElementById("lector-meta").textContent = `${data.autor} · ${data.fecha} · ${data.lectura}`;
@@ -754,12 +813,37 @@
       });
     }
 
+    function renderizarEscritores() {
+      const grid = document.getElementById("grid-escritores");
+      grid.innerHTML = "";
+
+      ESCRITORES.forEach(escritor => {
+        const card = document.createElement("article");
+        card.className = "perfil-card";
+
+        const tieneContacto = Boolean(escritor.contacto && escritor.contacto.trim() !== "");
+        const esEnlaceWeb = tieneContacto && (escritor.contacto.startsWith("http://") || escritor.contacto.startsWith("https://"));
+
+        card.innerHTML = `
+          <div class="perfil-info">
+            <h3>${escritor.nombre}</h3>
+            <p class="perfil-rol">${escritor.rol}</p>
+            <p class="perfil-bio">${escritor.bio}</p>
+          </div>
+          ${tieneContacto
+            ? `<a class="btn-contactar" href="${escritor.contacto}"${esEnlaceWeb ? ' target="_blank" rel="noopener"' : ""}>contactar</a>`
+            : ""}
+        `;
+        grid.appendChild(card);
+      });
+    }
+
     document.getElementById("form-buscar").addEventListener("submit", function (e) {
       e.preventDefault();
       const q = document.getElementById("input-buscar").value.trim().toLowerCase();
       if (!q) return;
 
-      const encontrado = CUENTOS.find(c =>
+      const encontrado = obtenerCuentosOrdenados().find(c =>
         c.titulo.toLowerCase().includes(q) ||
         c.autor.toLowerCase().includes(q) ||
         c.parrafos.some(p => p.toLowerCase().includes(q))
@@ -781,10 +865,29 @@
       });
     }
 
+    // Resaltar pestaña activa al hacer scroll
+    const seccionesNav = ["inicio", "cuentos", "lectura", "escritores", "acerca"];
+    window.addEventListener("scroll", () => {
+      const posicion = window.scrollY + 140;
+      let actual = "inicio";
+      seccionesNav.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= posicion) {
+          actual = id;
+        }
+      });
+      document.querySelectorAll("#nav-pills a").forEach(a => {
+        a.classList.toggle("active", a.dataset.target === actual);
+      });
+    });
+
     renderizarTarjetas();
     renderizarSelector();
-    if (CUENTOS.length > 0) {
-      seleccionarCuento(CUENTOS[0].id);
+    renderizarEscritores();
+
+    const cuentosOrdenados = obtenerCuentosOrdenados();
+    if (cuentosOrdenados.length > 0) {
+      seleccionarCuento(cuentosOrdenados[0].id);
     }
   </script>
 </body>
