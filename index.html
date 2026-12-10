@@ -181,7 +181,7 @@
       font-size: 0.82rem;
     }
 
-    /* SECCIÓN CUENTOS (TOP 3) */
+    /* SECCIÓN DESTACADO */
     .banner-oscuro {
       background: var(--carbon);
       color: var(--bg-crema);
@@ -293,7 +293,7 @@
       font-size: 0.88rem;
     }
 
-    /* SECCIÓN ÚLTIMA PUBLICACIÓN / LECTOR */
+    /* SECCIÓN BIBLIOTECA / LECTOR */
     .lectura-section {
       padding: 56px 24px;
       background: var(--bg-crema);
@@ -302,7 +302,7 @@
 
     .lectura-header-bar {
       background: var(--salmon);
-      padding: 14px 24px;
+      padding: 14px 20px;
       font-family: 'Fredoka', sans-serif;
       font-size: 1.35rem;
       margin-bottom: 28px;
@@ -310,13 +310,22 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 14px;
+    }
+
+    .biblioteca-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
     .cuento-selector {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+      align-items: center;
     }
 
     .cuento-selector button {
@@ -326,12 +335,49 @@
       padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
+      transition: background 0.15s ease;
     }
 
     .cuento-selector button.activo {
       background: var(--menta);
+    }
+
+    .correr-controles {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 4px;
+    }
+
+    .btn-correr {
+      border: 1.5px solid var(--borde);
+      background: var(--carbon);
+      color: var(--bg-crema);
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-correr:hover:not(:disabled) {
+      opacity: 0.85;
+    }
+
+    .btn-correr:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .indice-pagina {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--carbon);
+      padding: 0 4px;
     }
 
     .lectura-marco {
@@ -601,8 +647,8 @@
     <nav class="nav-bar" aria-label="Navegación principal">
       <div class="nav-pills" id="nav-pills">
         <a href="#inicio" data-target="inicio" class="active">Inicio</a>
-        <a href="#cuentos" data-target="cuentos">Cuentos</a>
-        <a href="#lectura" data-target="lectura">Última publicación</a>
+        <a href="#cuentos" data-target="cuentos">Destacado</a>
+        <a href="#lectura" data-target="lectura">Biblioteca</a>
         <a href="#escritores" data-target="escritores">Escritores</a>
         <a href="#acerca" data-target="acerca">Acerca del proyecto</a>
       </div>
@@ -622,7 +668,7 @@
     </nav>
   </div>
 
-  <!-- 1. CUENTOS (TOP 3) -->
+  <!-- 1. DESTACADO -->
   <div class="banner-oscuro" id="cuentos">¿Qué quieres leer hoy?</div>
 
   <section class="cuentos-section">
@@ -636,17 +682,24 @@
       <div class="cards-grid" id="grid-cuentos"></div>
 
       <div class="btn-center-wrap">
-        <a href="#lectura" class="btn-pill-dark">LEER ÚLTIMA PUBLICACIÓN &gt;</a>
+        <a href="#lectura" class="btn-pill-dark">IR A LA BIBLIOTECA &gt;</a>
       </div>
     </div>
   </section>
 
-  <!-- 2. ÚLTIMA PUBLICACIÓN / LECTOR -->
+  <!-- 2. BIBLIOTECA / LECTOR -->
   <section class="lectura-section" id="lectura">
     <div class="container">
       <div class="lectura-header-bar">
-        <span>Última publicación / Todos los cuentos</span>
-        <div class="cuento-selector" id="selector-cuentos"></div>
+        <span>Biblioteca</span>
+        <div class="biblioteca-nav">
+          <div class="cuento-selector" id="selector-cuentos"></div>
+          <div class="correr-controles" id="correr-controles" aria-label="Desplazar títulos de cuentos">
+            <button type="button" class="btn-correr" id="btn-correr-izq" title="Cuentos anteriores" aria-label="Cuentos anteriores">&lt;</button>
+            <span class="indice-pagina" id="indice-cuentos"></span>
+            <button type="button" class="btn-correr" id="btn-correr-der" title="Más cuentos" aria-label="Más cuentos">&gt;</button>
+          </div>
+        </div>
       </div>
 
       <article class="lectura-marco">
@@ -725,6 +778,10 @@
       }
     ];
 
+    const TITULOS_POR_BLOQUE = 5;
+    let offsetTitulos = 0;
+    let cuentoActivoId = null;
+
     function obtenerCuentosOrdenados() {
       return [...CUENTOS].sort((a, b) => {
         if (a.fechaISO && b.fechaISO) {
@@ -771,22 +828,68 @@
 
     function renderizarSelector() {
       const selector = document.getElementById("selector-cuentos");
+      const btnIzq = document.getElementById("btn-correr-izq");
+      const btnDer = document.getElementById("btn-correr-der");
+      const indiceEl = document.getElementById("indice-cuentos");
+      const controlesEl = document.getElementById("correr-controles");
+
+      const ordenados = obtenerCuentosOrdenados();
+      const total = ordenados.length;
+
+      if (total <= TITULOS_POR_BLOQUE) {
+        offsetTitulos = 0;
+        controlesEl.style.display = "none";
+      } else {
+        controlesEl.style.display = "inline-flex";
+        const maxOffset = Math.max(0, total - TITULOS_POR_BLOQUE);
+        offsetTitulos = Math.min(Math.max(0, offsetTitulos), maxOffset);
+      }
+
+      const visibles = ordenados.slice(offsetTitulos, offsetTitulos + TITULOS_POR_BLOQUE);
       selector.innerHTML = "";
 
-      obtenerCuentosOrdenados().forEach(cuento => {
+      visibles.forEach(cuento => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.dataset.cuento = cuento.id;
         btn.textContent = cuento.titulo;
+        btn.classList.toggle("activo", cuento.id === cuentoActivoId);
         btn.onclick = () => seleccionarCuento(cuento.id);
         selector.appendChild(btn);
       });
+
+      if (total > 0) {
+        const inicioRango = offsetTitulos + 1;
+        const finRango = Math.min(total, offsetTitulos + TITULOS_POR_BLOQUE);
+        indiceEl.textContent = `${inicioRango}–${finRango} / ${total}`;
+      } else {
+        indiceEl.textContent = "";
+      }
+
+      btnIzq.disabled = offsetTitulos <= 0;
+      btnDer.disabled = offsetTitulos + TITULOS_POR_BLOQUE >= total;
+    }
+
+    function asegurarCuentoVisibleEnBarra(id) {
+      const ordenados = obtenerCuentosOrdenados();
+      const idx = ordenados.findIndex(c => c.id === id);
+      if (idx === -1 || ordenados.length <= TITULOS_POR_BLOQUE) return;
+
+      if (idx < offsetTitulos) {
+        offsetTitulos = idx;
+      } else if (idx >= offsetTitulos + TITULOS_POR_BLOQUE) {
+        offsetTitulos = Math.min(ordenados.length - TITULOS_POR_BLOQUE, idx);
+      }
+      renderizarSelector();
     }
 
     function seleccionarCuento(id) {
       const ordenados = obtenerCuentosOrdenados();
       const data = ordenados.find(c => c.id === id) || ordenados[0];
       if (!data) return;
+
+      cuentoActivoId = data.id;
+      asegurarCuentoVisibleEnBarra(data.id);
 
       document.getElementById("lector-meta").textContent = `${data.autor} · ${data.fecha} · ${data.lectura}`;
       document.getElementById("lector-titulo").textContent = data.titulo;
@@ -811,6 +914,18 @@
         btn.classList.toggle("activo", btn.dataset.cuento === data.id);
       });
     }
+
+    document.getElementById("btn-correr-izq").addEventListener("click", () => {
+      offsetTitulos = Math.max(0, offsetTitulos - TITULOS_POR_BLOQUE);
+      renderizarSelector();
+    });
+
+    document.getElementById("btn-correr-der").addEventListener("click", () => {
+      const total = obtenerCuentosOrdenados().length;
+      const maxOffset = Math.max(0, total - TITULOS_POR_BLOQUE);
+      offsetTitulos = Math.min(maxOffset, offsetTitulos + TITULOS_POR_BLOQUE);
+      renderizarSelector();
+    });
 
     function renderizarEscritores() {
       const grid = document.getElementById("grid-escritores");
