@@ -437,8 +437,8 @@
       text-align: justify;
     }
 
-    .cuento-fin {
-      text-align: center;
+    .cuento-cuerpo .cuento-fin {
+      text-align: center !important;
       margin-top: 28px;
       font-weight: 600;
       letter-spacing: 0.08em;
@@ -824,6 +824,17 @@
       });
     }
 
+    function obtenerEnlaceCuento(id) {
+      const url = new URL(window.location.href);
+      if (id) {
+        url.searchParams.set("cuento", id);
+      } else {
+        url.searchParams.delete("cuento");
+      }
+      url.hash = "#cuentos";
+      return url.toString();
+    }
+
     function renderizarTarjetas() {
       const grid = document.getElementById("grid-cuentos");
       grid.innerHTML = "";
@@ -1037,9 +1048,10 @@
     });
 
     function copiarEnlace() {
-      navigator.clipboard.writeText(window.location.href).then(() => {
+      const enlaceCuento = obtenerEnlaceCuento(cuentoActivoId);
+      navigator.clipboard.writeText(enlaceCuento).then(() => {
         const msg = document.getElementById("copiado-msg");
-        msg.textContent = "¡Enlace copiado!";
+        msg.textContent = "¡Enlace del cuento copiado!";
         setTimeout(() => (msg.textContent = ""), 2500);
       });
     }
@@ -1065,7 +1077,16 @@
 
     const cuentosOrdenados = obtenerCuentosOrdenados();
     if (cuentosOrdenados.length > 0) {
-      seleccionarCuento(cuentosOrdenados[0].id);
+      const params = new URLSearchParams(window.location.search);
+      const idDesdeUrl = params.get("cuento");
+      const cuentoInicial = cuentosOrdenados.find(c => c.id === idDesdeUrl) || cuentosOrdenados[0];
+      seleccionarCuento(cuentoInicial.id);
+
+      if (idDesdeUrl) {
+        setTimeout(() => {
+          document.getElementById("cuentos")?.scrollIntoView({ behavior: "smooth" });
+        }, 100);
+      }
     }
   </script>
 </body>
