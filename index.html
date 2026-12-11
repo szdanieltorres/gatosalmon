@@ -19,7 +19,7 @@
       --borde: #222524;
     }
 
-    * {
+- {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -434,6 +434,7 @@
     .cuento-cuerpo p {
       margin-bottom: 18px;
       text-indent: 1.5em;
+      text-align: justify;
     }
 
     .cuento-fin {
@@ -951,7 +952,9 @@
       btnAutor.onclick = () => irAEscritor(data.autor);
 
       metaEl.appendChild(btnAutor);
-      metaEl.appendChild(document.createTextNode(` · ${data.fecha} · ${data.lectura}`));
+      if (data.fecha) {
+        metaEl.appendChild(document.createTextNode(` · ${data.fecha}`));
+      }
 
       document.getElementById("lector-titulo").textContent = data.titulo;
       document.getElementById("lector-actualizado").textContent = data.actualizado || "";
