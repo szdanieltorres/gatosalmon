@@ -102,6 +102,12 @@
       flex-wrap: wrap;
     }
 
+    .nav-pills-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .nav-pills {
       display: flex;
       flex-wrap: wrap;
@@ -125,6 +131,28 @@
     .nav-pills a:hover {
       background: var(--menta);
       font-weight: 600;
+    }
+
+    .nav-toggle-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1.5px solid var(--borde);
+      background: var(--carbon);
+      color: var(--bg-crema);
+      font-weight: 700;
+      font-size: 0.85rem;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .nav-toggle-btn:hover {
+      opacity: 0.85;
     }
 
     .nav-actions {
@@ -770,67 +798,93 @@
         min-width: 0;
       }
       .site-title {
-        font-size: 1.48rem;
-        padding-bottom: 4px;
+        font-size: 1.42rem;
+        line-height: 1.08;
+        padding-bottom: 5px;
+      }
+      .site-title .title-line {
+        display: block;
       }
       .site-subtitle {
         text-align: left;
-        font-size: 0.84rem;
-        margin-top: 3px;
+        font-size: 0.82rem;
+        margin-top: 4px;
       }
       .sticky-nav-wrapper {
-        padding: 7px 14px;
+        padding: 7px 12px;
       }
       .nav-bar {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 7px;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      .nav-pills-wrap {
+        flex-shrink: 0;
+        gap: 4px;
       }
       .nav-pills {
-        width: 100%;
         flex-wrap: nowrap;
         justify-content: flex-start;
-        overflow-x: auto;
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
-      }
-      .nav-pills::-webkit-scrollbar {
-        display: none;
       }
       .nav-pills a {
-        padding: 6px 13px;
-        font-size: 0.83rem;
+        padding: 5px 9px;
+        font-size: 0.76rem;
+      }
+      .nav-pills.ver-segundas a[data-grupo="primera"] {
+        display: none;
+      }
+      .nav-pills:not(.ver-segundas) a[data-grupo="segunda"] {
+        display: none;
+      }
+      .nav-toggle-btn {
+        display: inline-flex;
+        width: 24px;
+        height: 24px;
+        font-size: 0.78rem;
       }
       .nav-actions {
-        width: 100%;
-        justify-content: space-between;
-        gap: 8px;
+        flex: 1;
+        min-width: 0;
+        flex-wrap: nowrap;
+        justify-content: flex-end;
+        gap: 5px;
       }
       .search-box {
         flex: 1;
+        min-width: 68px;
+        padding-left: 8px;
       }
       .search-box input {
         width: 100%;
-        font-size: 0.85rem;
+        min-width: 0;
+        font-size: 0.76rem;
       }
       .search-box button {
-        padding: 6px 11px;
+        padding: 5px 8px;
+        flex-shrink: 0;
+      }
+      .search-box button svg {
+        width: 13px;
+        height: 13px;
       }
       .ig-link {
-        width: 31px;
-        height: 31px;
-        font-size: 0.78rem;
+        width: 26px;
+        height: 26px;
+        font-size: 0.72rem;
+        border-radius: 7px;
         flex-shrink: 0;
       }
       .banner-oscuro {
         padding: 14px 16px;
         font-size: 1.55rem;
-        scroll-margin-top: 92px;
+        scroll-margin-top: 62px;
       }
       .lectura-section,
       .escritores-section,
       .acerca-section {
-        scroll-margin-top: 92px;
+        scroll-margin-top: 62px;
       }
       .acerca-grid {
         grid-template-columns: 1fr;
@@ -844,7 +898,7 @@
     <div class="brand-row">
       <img class="logo-img" src="img/logo-gato.png" alt="Logo Gato Salmón Creative Corner" onerror="this.style.opacity='0.35'" />
       <div class="brand-titles">
-        <h1 class="site-title">Gato Salmón Creative Corner</h1>
+        <h1 class="site-title">Gato Salmón <span class="title-line">Creative Corner</span></h1>
         <p class="site-subtitle">Editorial independiente.</p>
       </div>
     </div>
@@ -852,12 +906,15 @@
 
   <div class="sticky-nav-wrapper">
     <nav class="nav-bar" aria-label="Navegación principal">
-      <div class="nav-pills" id="nav-pills">
-        <a href="#inicio" data-target="inicio" class="active">Inicio</a>
-        <a href="#destacado" data-target="destacado">Destacado</a>
-        <a href="#cuentos" data-target="cuentos">Biblioteca</a>
-        <a href="#escritores" data-target="escritores">Escritores</a>
-        <a href="#acerca" data-target="acerca">Acerca del proyecto</a>
+      <div class="nav-pills-wrap">
+        <div class="nav-pills" id="nav-pills">
+          <a href="#inicio" data-target="inicio" data-grupo="primera" class="active">Inicio</a>
+          <a href="#destacado" data-target="destacado" data-grupo="primera">Destacado</a>
+          <a href="#cuentos" data-target="cuentos" data-grupo="primera">Biblioteca</a>
+          <a href="#escritores" data-target="escritores" data-grupo="segunda">Escritores</a>
+          <a href="#acerca" data-target="acerca" data-grupo="segunda">Acerca del proyecto</a>
+        </div>
+        <button type="button" class="nav-toggle-btn" id="btn-nav-toggle" aria-label="Ver más secciones" title="Ver más secciones">&gt;</button>
       </div>
 
       <div class="nav-actions">
@@ -1019,6 +1076,35 @@
     const TITULOS_POR_BLOQUE = 5;
     let offsetTitulos = 0;
     let cuentoActivoId = null;
+
+    /* ALTERNADOR DE PESTAÑAS EN MÓVIL / ZOOM */
+    const navPillsEl = document.getElementById("nav-pills");
+    const btnNavToggle = document.getElementById("btn-nav-toggle");
+    let mostrandoSegundasPestanas = false;
+
+    function actualizarAlternadorNav() {
+      navPillsEl.classList.toggle("ver-segundas", mostrandoSegundasPestanas);
+      btnNavToggle.textContent = mostrandoSegundasPestanas ? "<" : ">";
+      const etiqueta = mostrandoSegundasPestanas ? "Volver a las primeras secciones" : "Ver más secciones";
+      btnNavToggle.setAttribute("aria-label", etiqueta);
+      btnNavToggle.setAttribute("title", etiqueta);
+    }
+
+    btnNavToggle.addEventListener("click", () => {
+      mostrandoSegundasPestanas = !mostrandoSegundasPestanas;
+      actualizarAlternadorNav();
+    });
+
+    document.querySelectorAll('#nav-pills a[data-grupo="segunda"]').forEach(link => {
+      link.addEventListener("click", () => {
+        if (window.innerWidth <= 768 && mostrandoSegundasPestanas) {
+          setTimeout(() => {
+            mostrandoSegundasPestanas = false;
+            actualizarAlternadorNav();
+          }, 350);
+        }
+      });
+    });
 
     /* PREFERENCIAS DEL MODO LECTURA (KINDLE) */
     const READER_STORAGE_KEY = "gs_reader_prefs_v1";
