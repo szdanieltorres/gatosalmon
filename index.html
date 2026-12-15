@@ -105,13 +105,13 @@
     .nav-pills-wrap {
       display: flex;
       align-items: center;
-      gap: 6px;
     }
 
     .nav-pills {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
+      align-items: stretch;
       background: #efe9dc;
       border-radius: 999px;
       overflow: hidden;
@@ -124,6 +124,8 @@
       font-weight: 500;
       font-size: 0.92rem;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
       transition: background 0.2s ease;
     }
 
@@ -137,22 +139,21 @@
       display: none;
       align-items: center;
       justify-content: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 999px;
-      border: 1.5px solid var(--borde);
-      background: var(--carbon);
-      color: var(--bg-crema);
+      border: none;
+      border-left: 1px solid rgba(29, 33, 32, 0.14);
+      background: transparent;
+      color: var(--carbon);
+      font-family: inherit;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       line-height: 1;
       cursor: pointer;
       flex-shrink: 0;
-      transition: opacity 0.15s ease;
+      transition: background 0.18s ease;
     }
 
     .nav-toggle-btn:hover {
-      opacity: 0.85;
+      background: rgba(154, 194, 176, 0.45);
     }
 
     .nav-actions {
@@ -822,7 +823,6 @@
       }
       .nav-pills-wrap {
         flex-shrink: 0;
-        gap: 4px;
       }
       .nav-pills {
         flex-wrap: nowrap;
@@ -840,9 +840,9 @@
       }
       .nav-toggle-btn {
         display: inline-flex;
-        width: 24px;
-        height: 24px;
-        font-size: 0.78rem;
+        padding: 5px 8px;
+        font-size: 0.76rem;
+        border-radius: 0 999px 999px 0;
       }
       .nav-actions {
         flex: 1;
@@ -913,8 +913,8 @@
           <a href="#cuentos" data-target="cuentos" data-grupo="primera">Biblioteca</a>
           <a href="#escritores" data-target="escritores" data-grupo="segunda">Escritores</a>
           <a href="#acerca" data-target="acerca" data-grupo="segunda">Acerca del proyecto</a>
+          <button type="button" class="nav-toggle-btn" id="btn-nav-toggle" aria-label="Ver más secciones" title="Ver más secciones">&gt;</button>
         </div>
-        <button type="button" class="nav-toggle-btn" id="btn-nav-toggle" aria-label="Ver más secciones" title="Ver más secciones">&gt;</button>
       </div>
 
       <div class="nav-actions">
