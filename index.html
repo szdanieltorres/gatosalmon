@@ -105,6 +105,7 @@
     .nav-pills {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       background: #efe9dc;
       border-radius: 999px;
       overflow: hidden;
@@ -390,6 +391,7 @@
       --reader-divider: #d5d0c5;
       --reader-font: 'Lora', serif;
       --reader-size: 1.12rem;
+      --reader-align: justify;
 
       border: 1.5px solid var(--reader-border);
       padding: 28px clamp(20px, 5vw, 64px) 36px;
@@ -539,7 +541,7 @@
     .cuento-cuerpo p {
       margin-bottom: 18px;
       text-indent: 1.5em;
-      text-align: justify;
+      text-align: var(--reader-align);
     }
 
     .cuento-cuerpo .cuento-fin {
@@ -752,6 +754,35 @@
     }
 
     @media (max-width: 768px) {
+      .sticky-nav-wrapper {
+        padding: 10px 14px;
+      }
+      .nav-bar {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+      .nav-pills {
+        width: 100%;
+        justify-content: center;
+        gap: 6px 8px;
+        background: transparent;
+        border-radius: 0;
+        overflow: visible;
+      }
+      .nav-pills a {
+        background: #efe9dc;
+        border-radius: 999px;
+        padding: 7px 14px;
+        font-size: 0.86rem;
+      }
+      .nav-actions {
+        width: 100%;
+        justify-content: center;
+      }
+      .search-box input {
+        width: 140px;
+      }
       .acerca-grid {
         grid-template-columns: 1fr;
       }
@@ -847,6 +878,12 @@
             <div class="reader-group" role="group" aria-label="Tipo de letra">
               <button type="button" class="reader-btn activo" data-font="serif">Serif</button>
               <button type="button" class="reader-btn" data-font="sans">Sans</button>
+            </div>
+
+            <!-- Alineación del texto -->
+            <div class="reader-group" role="group" aria-label="Alineación del párrafo">
+              <button type="button" class="reader-btn activo" data-align-btn="justify" title="Justificar texto">Justificado</button>
+              <button type="button" class="reader-btn" data-align-btn="left" title="Alinear a la izquierda">Izquierda</button>
             </div>
 
             <!-- Color de papel -->
@@ -945,6 +982,7 @@
     let readerPrefs = {
       sizeIndex: 2,
       font: "serif",
+      align: "justify",
       tema: "crema"
     };
 
@@ -957,6 +995,9 @@
           }
           if (guardado.font === "serif" || guardado.font === "sans") {
             readerPrefs.font = guardado.font;
+          }
+          if (guardado.align === "justify" || guardado.align === "left") {
+            readerPrefs.align = guardado.align;
           }
           if (["crema", "sepia", "noche"].includes(guardado.tema)) {
             readerPrefs.tema = guardado.tema;
@@ -982,6 +1023,7 @@
         "--reader-font",
         readerPrefs.font === "sans" ? "'Plus Jakarta Sans', sans-serif" : "'Lora', serif"
       );
+      marco.style.setProperty("--reader-align", readerPrefs.align);
 
       const sizeLabel = document.getElementById("font-size-label");
       if (sizeLabel) {
@@ -990,6 +1032,10 @@
 
       document.querySelectorAll("[data-font]").forEach(btn => {
         btn.classList.toggle("activo", btn.dataset.font === readerPrefs.font);
+      });
+
+      document.querySelectorAll("[data-align-btn]").forEach(btn => {
+        btn.classList.toggle("activo", btn.dataset.alignBtn === readerPrefs.align);
       });
 
       document.querySelectorAll("[data-tema-btn]").forEach(btn => {
@@ -1016,6 +1062,14 @@
     document.querySelectorAll("[data-font]").forEach(btn => {
       btn.addEventListener("click", () => {
         readerPrefs.font = btn.dataset.font;
+        aplicarPreferenciasLector();
+        guardarPreferenciasLector();
+      });
+    });
+
+    document.querySelectorAll("[data-align-btn]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        readerPrefs.align = btn.dataset.alignBtn;
         aplicarPreferenciasLector();
         guardarPreferenciasLector();
       });
