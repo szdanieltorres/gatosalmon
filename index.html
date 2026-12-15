@@ -812,7 +812,7 @@
         margin-top: 4px;
       }
       .sticky-nav-wrapper {
-        padding: 7px 12px;
+        padding: 7px 14px;
       }
       .nav-bar {
         flex-direction: row;
@@ -1097,11 +1097,9 @@
 
     document.querySelectorAll('#nav-pills a[data-grupo="segunda"]').forEach(link => {
       link.addEventListener("click", () => {
-        if (window.innerWidth <= 768 && mostrandoSegundasPestanas) {
-          setTimeout(() => {
-            mostrandoSegundasPestanas = false;
-            actualizarAlternadorNav();
-          }, 350);
+        if (window.innerWidth <= 768 && !mostrandoSegundasPestanas) {
+          mostrandoSegundasPestanas = true;
+          actualizarAlternadorNav();
         }
       });
     });
@@ -1475,9 +1473,23 @@
           actual = id;
         }
       });
+
+      let grupoActual = "primera";
       document.querySelectorAll("#nav-pills a").forEach(a => {
-        a.classList.toggle("active", a.dataset.target === actual);
+        const esActiva = a.dataset.target === actual;
+        a.classList.toggle("active", esActiva);
+        if (esActiva && a.dataset.grupo) {
+          grupoActual = a.dataset.grupo;
+        }
       });
+
+      if (window.innerWidth <= 768) {
+        const debeMostrarSegundas = grupoActual === "segunda";
+        if (mostrandoSegundasPestanas !== debeMostrarSegundas) {
+          mostrandoSegundasPestanas = debeMostrarSegundas;
+          actualizarAlternadorNav();
+        }
+      }
     });
 
     cargarPreferenciasLector();
