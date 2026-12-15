@@ -1109,3 +1109,501 @@
           todas las edades retraten lo que significa habitar nuestro país. Si quieres que tus
           historias se sumen a este tejido literario, escríbeme, que este espacio también es tuyo.
           ¡Un abrazo!
+        </p>
+        <p class="firma">Daniel Torres.</p>
+      </div>
+
+      <div class="cafe-box">
+        <img class="logo-img" src="img/logo-gato.png" alt="Logo Gato Salmón" onerror="this.style.opacity='0.35'" />
+        <div>
+          <span class="cafe-tag">Somos más creativos cuando</span><br />
+          <span class="cafe-tag">nos tomamos un café.</span><br />
+          <span class="cafe-tag">¡Invítanos uno!</span>
+        </div>
+
+        <div class="breb-box">
+          <span class="breb-badge">Llave Bre-B</span>
+          <span class="breb-key-display" id="breb-key">0094081494</span>
+          <button type="button" class="btn-copiar-breb" onclick="copiarLlaveBreb()" aria-label="Copiar llave Bre-B 0094081494">
+            <span class="breb-icon-pill" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                <path d="M6.5 4.5H13.5C15.7 4.5 17.2 5.8 17.2 7.7C17.2 9.1 16.4 10.2 15.1 10.7C16.8 11.2 17.8 12.5 17.8 14.3C17.8 16.6 16 18.2 13.4 18.2H6.5V4.5Z" stroke="#1d2120" stroke-width="2.3" stroke-linejoin="round"/>
+                <line x1="6.5" y1="11.1" x2="14.5" y2="11.1" stroke="#1d2120" stroke-width="2.1" stroke-linecap="round"/>
+                <circle cx="17.5" cy="7.5" r="2.2" fill="#9ac2b0"/>
+                <circle cx="17.8" cy="14.5" r="2.2" fill="#f8b9a0"/>
+              </svg>
+            </span>
+            Copiar llave
+          </button>
+          <span id="breb-copiado-msg" class="msg-breb-copiado"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>¿Quieres publicar aquí tu cuento?</strong> escríbenos a: <a href="mailto:daniestto@gmail.com">daniestto@gmail.com</a></p>
+    <p class="copyright">&copy; 2023–2026 Gato Salmón Creative Corner.</p>
+  </footer>
+
+  <script src="cuentos.js"></script>
+  <script>
+    const ESCRITORES = [
+      {
+        nombre: "Daniel Torres",
+        rol: "Docente y escritor independiente.",
+        bio: "Hola, soy de Bogotá. Estudié en un colegio público al sur de la ciudad y me formé en la universidad pública. Allí conocí los libros álbum y me enamoré de los afectos que despierta la literatura en las personas. En mi labor como docente de primaria encuentro a diario historias que repercuten en mí. Escribir es una posibilidad de detenernos a contemplar aquello que nos afecta, evocar los recuerdos, permitir el olvido y abrir caminos a la memoria.",
+        contacto: "mailto:daniestto@gmail.com"
+      }
+    ];
+
+    const TITULOS_POR_BLOQUE = 5;
+    let offsetTitulos = 0;
+    let cuentoActivoId = null;
+
+    /* COPIAR LLAVE BRE-B */
+    function copiarLlaveBreb() {
+      const llave = document.getElementById("breb-key").textContent.trim();
+      navigator.clipboard.writeText(llave).then(() => {
+        const msg = document.getElementById("breb-copiado-msg");
+        msg.textContent = "¡Llave copiada!";
+        setTimeout(() => { msg.textContent = ""; }, 2500);
+      });
+    }
+
+    /* ALTERNADOR DE PESTAÑAS EN MÓVIL / ZOOM */
+    const navPillsEl = document.getElementById("nav-pills");
+    const btnNavToggle = document.getElementById("btn-nav-toggle");
+    let mostrandoSegundasPestanas = false;
+
+    function actualizarAlternadorNav() {
+      navPillsEl.classList.toggle("ver-segundas", mostrandoSegundasPestanas);
+      btnNavToggle.textContent = mostrandoSegundasPestanas ? "<" : ">";
+      const etiqueta = mostrandoSegundasPestanas ? "Volver a las primeras secciones" : "Ver más secciones";
+      btnNavToggle.setAttribute("aria-label", etiqueta);
+      btnNavToggle.setAttribute("title", etiqueta);
+    }
+
+    btnNavToggle.addEventListener("click", () => {
+      mostrandoSegundasPestanas = !mostrandoSegundasPestanas;
+      actualizarAlternadorNav();
+    });
+
+    document.querySelectorAll('#nav-pills a[data-grupo="segunda"]').forEach(link => {
+      link.addEventListener("click", () => {
+        if (window.innerWidth <= 768 && !mostrandoSegundasPestanas) {
+          mostrandoSegundasPestanas = true;
+          actualizarAlternadorNav();
+        }
+      });
+    });
+
+    /* PREFERENCIAS DEL MODO LECTURA (KINDLE) */
+    const READER_STORAGE_KEY = "gs_reader_prefs_v1";
+    const FONT_STEPS = [0.95, 1.03, 1.12, 1.22, 1.34, 1.46];
+    const FONT_LABELS = ["85%", "92%", "100%", "110%", "120%", "130%"];
+
+    let readerPrefs = {
+      sizeIndex: 2,
+      font: "serif",
+      align: "justify",
+      tema: "crema"
+    };
+
+    function cargarPreferenciasLector() {
+      try {
+        const guardado = JSON.parse(localStorage.getItem(READER_STORAGE_KEY));
+        if (guardado && typeof guardado === "object") {
+          if (typeof guardado.sizeIndex === "number" && FONT_STEPS[guardado.sizeIndex]) {
+            readerPrefs.sizeIndex = guardado.sizeIndex;
+          }
+          if (guardado.font === "serif" || guardado.font === "sans") {
+            readerPrefs.font = guardado.font;
+          }
+          if (guardado.align === "justify" || guardado.align === "left") {
+            readerPrefs.align = guardado.align;
+          }
+          if (["crema", "sepia", "noche"].includes(guardado.tema)) {
+            readerPrefs.tema = guardado.tema;
+          }
+        }
+      } catch (e) {}
+      aplicarPreferenciasLector();
+    }
+
+    function guardarPreferenciasLector() {
+      try {
+        localStorage.setItem(READER_STORAGE_KEY, JSON.stringify(readerPrefs));
+      } catch (e) {}
+    }
+
+    function aplicarPreferenciasLector() {
+      const marco = document.getElementById("lectura-marco");
+      if (!marco) return;
+
+      marco.dataset.tema = readerPrefs.tema;
+      marco.style.setProperty("--reader-size", `${FONT_STEPS[readerPrefs.sizeIndex]}rem`);
+      marco.style.setProperty(
+        "--reader-font",
+        readerPrefs.font === "sans" ? "'Plus Jakarta Sans', sans-serif" : "'Lora', serif"
+      );
+      marco.style.setProperty("--reader-align", readerPrefs.align);
+
+      const sizeLabel = document.getElementById("font-size-label");
+      if (sizeLabel) {
+        sizeLabel.textContent = FONT_LABELS[readerPrefs.sizeIndex];
+      }
+
+      document.querySelectorAll("[data-font]").forEach(btn => {
+        btn.classList.toggle("activo", btn.dataset.font === readerPrefs.font);
+      });
+
+      document.querySelectorAll("[data-align-btn]").forEach(btn => {
+        btn.classList.toggle("activo", btn.dataset.alignBtn === readerPrefs.align);
+      });
+
+      document.querySelectorAll("[data-tema-btn]").forEach(btn => {
+        btn.classList.toggle("activo", btn.dataset.temaBtn === readerPrefs.tema);
+      });
+    }
+
+    document.getElementById("btn-font-dec").addEventListener("click", () => {
+      if (readerPrefs.sizeIndex > 0) {
+        readerPrefs.sizeIndex -= 1;
+        aplicarPreferenciasLector();
+        guardarPreferenciasLector();
+      }
+    });
+
+    document.getElementById("btn-font-inc").addEventListener("click", () => {
+      if (readerPrefs.sizeIndex < FONT_STEPS.length - 1) {
+        readerPrefs.sizeIndex += 1;
+        aplicarPreferenciasLector();
+        guardarPreferenciasLector();
+      }
+    });
+
+    document.querySelectorAll("[data-font]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        readerPrefs.font = btn.dataset.font;
+        aplicarPreferenciasLector();
+        guardarPreferenciasLector();
+      });
+    });
+
+    document.querySelectorAll("[data-align-btn]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        readerPrefs.align = btn.dataset.alignBtn;
+        aplicarPreferenciasLector();
+        guardarPreferenciasLector();
+      });
+    });
+
+    document.querySelectorAll("[data-tema-btn]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        readerPrefs.tema = btn.dataset.temaBtn;
+        aplicarPreferenciasLector();
+        guardarPreferenciasLector();
+      });
+    });
+
+    function slugifyNombre(texto) {
+      return (texto || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+    }
+
+    function obtenerCuentosOrdenados() {
+      return [...CUENTOS].sort((a, b) => {
+        if (a.fechaISO && b.fechaISO) {
+          return b.fechaISO.localeCompare(a.fechaISO);
+        }
+        return 0;
+      });
+    }
+
+    function obtenerEnlaceCuento(id) {
+      const url = new URL(window.location.href);
+      if (id) {
+        url.searchParams.set("cuento", id);
+      } else {
+        url.searchParams.delete("cuento");
+      }
+      url.hash = "#cuentos";
+      return url.toString();
+    }
+
+    function renderizarTarjetas() {
+      const grid = document.getElementById("grid-cuentos");
+      grid.innerHTML = "";
+
+      const ordenados = obtenerCuentosOrdenados();
+      const marcadosTop = ordenados.filter(c => c.topTres);
+      const topTres = (marcadosTop.length > 0 ? marcadosTop : ordenados).slice(0, 3);
+
+      topTres.forEach(cuento => {
+        const esPronto = cuento.estado === "pronto";
+        const imagenSrc = esPronto
+          ? (cuento.portada || "img/logo-gato-pronto.png")
+          : (cuento.portada || "img/logo-gato.png");
+
+        const card = document.createElement("article");
+        card.className = "cuento-card";
+        card.onclick = () => {
+          seleccionarCuento(cuento.id);
+          document.getElementById("cuentos").scrollIntoView({ behavior: "smooth" });
+        };
+
+        card.innerHTML = `
+          <div class="card-cover">
+            <img src="${imagenSrc}" alt="Portada ${cuento.titulo}" onerror="this.style.display='none'" />
+            ${esPronto ? '<span class="badge-pronto">MUY PRONTO</span>' : ""}
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">${cuento.titulo}</h2>
+            <p class="card-author">Por: ${cuento.autor}.</p>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderizarSelector() {
+      const selector = document.getElementById("selector-cuentos");
+      const btnIzq = document.getElementById("btn-correr-izq");
+      const btnDer = document.getElementById("btn-correr-der");
+      const indiceEl = document.getElementById("indice-cuentos");
+      const controlesEl = document.getElementById("correr-controles");
+
+      const ordenados = obtenerCuentosOrdenados();
+      const total = ordenados.length;
+
+      if (total <= TITULOS_POR_BLOQUE) {
+        offsetTitulos = 0;
+        controlesEl.style.display = "none";
+      } else {
+        controlesEl.style.display = "inline-flex";
+        const maxOffset = Math.max(0, total - TITULOS_POR_BLOQUE);
+        offsetTitulos = Math.min(Math.max(0, offsetTitulos), maxOffset);
+      }
+
+      const visibles = ordenados.slice(offsetTitulos, offsetTitulos + TITULOS_POR_BLOQUE);
+      selector.innerHTML = "";
+
+      visibles.forEach(cuento => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.cuento = cuento.id;
+        btn.textContent = cuento.titulo;
+        btn.classList.toggle("activo", cuento.id === cuentoActivoId);
+        btn.onclick = () => seleccionarCuento(cuento.id);
+        selector.appendChild(btn);
+      });
+
+      if (total > 0) {
+        const inicioRango = offsetTitulos + 1;
+        const finRango = Math.min(total, offsetTitulos + TITULOS_POR_BLOQUE);
+        indiceEl.textContent = `${inicioRango}–${finRango} / ${total}`;
+      } else {
+        indiceEl.textContent = "";
+      }
+
+      btnIzq.disabled = offsetTitulos <= 0;
+      btnDer.disabled = offsetTitulos + TITULOS_POR_BLOQUE >= total;
+    }
+
+    function asegurarCuentoVisibleEnBarra(id) {
+      const ordenados = obtenerCuentosOrdenados();
+      const idx = ordenados.findIndex(c => c.id === id);
+      if (idx === -1 || ordenados.length <= TITULOS_POR_BLOQUE) return;
+
+      if (idx < offsetTitulos) {
+        offsetTitulos = idx;
+      } else if (idx >= offsetTitulos + TITULOS_POR_BLOQUE) {
+        offsetTitulos = Math.min(ordenados.length - TITULOS_POR_BLOQUE, idx);
+      }
+      renderizarSelector();
+    }
+
+    function irAEscritor(nombreAutor) {
+      const seccion = document.getElementById("escritores");
+      if (!seccion) return;
+
+      seccion.scrollIntoView({ behavior: "smooth" });
+
+      document.querySelectorAll(".perfil-card.destacado-autor").forEach(el => {
+        el.classList.remove("destacado-autor");
+      });
+
+      const tarjeta = document.getElementById(`escritor-${slugifyNombre(nombreAutor)}`);
+      if (tarjeta) {
+        tarjeta.classList.add("destacado-autor");
+        setTimeout(() => tarjeta.classList.remove("destacado-autor"), 1800);
+      }
+    }
+
+    function seleccionarCuento(id) {
+      const ordenados = obtenerCuentosOrdenados();
+      const data = ordenados.find(c => c.id === id) || ordenados[0];
+      if (!data) return;
+
+      cuentoActivoId = data.id;
+      asegurarCuentoVisibleEnBarra(data.id);
+
+      const metaEl = document.getElementById("lector-meta");
+      metaEl.innerHTML = "";
+
+      const btnAutor = document.createElement("button");
+      btnAutor.type = "button";
+      btnAutor.className = "autor-link";
+      btnAutor.textContent = data.autor;
+      btnAutor.title = `Ver perfil de ${data.autor}`;
+      btnAutor.onclick = () => irAEscritor(data.autor);
+
+      metaEl.appendChild(btnAutor);
+      if (data.fecha) {
+        metaEl.appendChild(document.createTextNode(` · ${data.fecha}`));
+      }
+
+      document.getElementById("lector-titulo").textContent = data.titulo;
+      document.getElementById("lector-actualizado").textContent = data.actualizado || "";
+
+      const cuerpoEl = document.getElementById("lector-cuerpo");
+      cuerpoEl.innerHTML = "";
+      data.parrafos.forEach(texto => {
+        const p = document.createElement("p");
+        p.textContent = texto;
+        cuerpoEl.appendChild(p);
+      });
+
+      if (data.fin) {
+        const finP = document.createElement("p");
+        finP.className = "cuento-fin";
+        finP.textContent = data.fin;
+        cuerpoEl.appendChild(finP);
+      }
+
+      document.querySelectorAll("#selector-cuentos button").forEach(btn => {
+        btn.classList.toggle("activo", btn.dataset.cuento === data.id);
+      });
+    }
+
+    document.getElementById("btn-correr-izq").addEventListener("click", () => {
+      offsetTitulos = Math.max(0, offsetTitulos - TITULOS_POR_BLOQUE);
+      renderizarSelector();
+    });
+
+    document.getElementById("btn-correr-der").addEventListener("click", () => {
+      const total = obtenerCuentosOrdenados().length;
+      const maxOffset = Math.max(0, total - TITULOS_POR_BLOQUE);
+      offsetTitulos = Math.min(maxOffset, offsetTitulos + TITULOS_POR_BLOQUE);
+      renderizarSelector();
+    });
+
+    function renderizarEscritores() {
+      const grid = document.getElementById("grid-escritores");
+      grid.innerHTML = "";
+
+      ESCRITORES.forEach(escritor => {
+        const card = document.createElement("article");
+        card.className = "perfil-card";
+        card.id = `escritor-${slugifyNombre(escritor.nombre)}`;
+
+        const tieneContacto = Boolean(escritor.contacto && escritor.contacto.trim() !== "");
+        const esEnlaceWeb = tieneContacto && (escritor.contacto.startsWith("http://") || escritor.contacto.startsWith("https://"));
+
+        card.innerHTML = `
+          <div class="perfil-info">
+            <h3>${escritor.nombre}</h3>
+            <p class="perfil-rol">${escritor.rol}</p>
+            <p class="perfil-bio">${escritor.bio}</p>
+          </div>
+          ${tieneContacto
+            ? `<a class="btn-contactar" href="${escritor.contacto}"${esEnlaceWeb ? ' target="_blank" rel="noopener"' : ""}>contactar</a>`
+            : ""}
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById("form-buscar").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const q = document.getElementById("input-buscar").value.trim().toLowerCase();
+      if (!q) return;
+
+      const encontrado = obtenerCuentosOrdenados().find(c =>
+        c.titulo.toLowerCase().includes(q) ||
+        c.autor.toLowerCase().includes(q) ||
+        c.parrafos.some(p => p.toLowerCase().includes(q))
+      );
+
+      if (encontrado) {
+        seleccionarCuento(encontrado.id);
+        document.getElementById("cuentos").scrollIntoView({ behavior: "smooth" });
+      } else {
+        alert("No se encontró ningún cuento con ese término aún.");
+      }
+    });
+
+    function copiarEnlace() {
+      const enlaceCuento = obtenerEnlaceCuento(cuentoActivoId);
+      navigator.clipboard.writeText(enlaceCuento).then(() => {
+        const msg = document.getElementById("copiado-msg");
+        msg.textContent = "¡Enlace del cuento copiado!";
+        setTimeout(() => (msg.textContent = ""), 2500);
+      });
+    }
+
+    const seccionesNav = ["inicio", "destacado", "cuentos", "escritores", "acerca"];
+    window.addEventListener("scroll", () => {
+      const posicion = window.scrollY + 140;
+      let actual = "inicio";
+      seccionesNav.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= posicion) {
+          actual = id;
+        }
+      });
+
+      let grupoActual = "primera";
+      document.querySelectorAll("#nav-pills a").forEach(a => {
+        const esActiva = a.dataset.target === actual;
+        a.classList.toggle("active", esActiva);
+        if (esActiva && a.dataset.grupo) {
+          grupoActual = a.dataset.grupo;
+        }
+      });
+
+      if (window.innerWidth <= 768) {
+        const debeMostrarSegundas = grupoActual === "segunda";
+        if (mostrandoSegundasPestanas !== debeMostrarSegundas) {
+          mostrandoSegundasPestanas = debeMostrarSegundas;
+          actualizarAlternadorNav();
+        }
+      }
+    });
+
+    cargarPreferenciasLector();
+    renderizarTarjetas();
+    renderizarSelector();
+    renderizarEscritores();
+
+    const cuentosOrdenados = obtenerCuentosOrdenados();
+    if (cuentosOrdenados.length > 0) {
+      const params = new URLSearchParams(window.location.search);
+      const idDesdeUrl = params.get("cuento");
+      const cuentoInicial = cuentosOrdenados.find(c => c.id === idDesdeUrl) || cuentosOrdenados[0];
+      seleccionarCuento(cuentoInicial.id);
+
+      if (idDesdeUrl) {
+        setTimeout(() => {
+          document.getElementById("cuentos")?.scrollIntoView({ behavior: "smooth" });
+        }, 100);
+      }
+    }
+  </script>
+</body>
+</html>
